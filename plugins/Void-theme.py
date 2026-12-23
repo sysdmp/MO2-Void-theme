@@ -441,7 +441,7 @@ class Void(mobase.IPlugin):
         return "Customize toolbar visibility and list and installer highlights for Void and Void Light."
 
     def version(self):
-        return mobase.VersionInfo(0, 6, 1)
+        return mobase.VersionInfo(0, 7, 0)
 
     def settings(self):
         options = [mobase.PluginSetting(
