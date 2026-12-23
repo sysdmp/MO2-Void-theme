@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" version="1.1">
+  <g>
+    <g transform="matrix(1,0,0,-1,0,20)" style="fill:#C4BDD9;fill-opacity:1">
+      <path d="m 0,14 v 3 3 h 20 v -3 -3 h -3 v 3 H 3 v -3 z" style="opacity:1;fill:#C4BDD9;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.40999997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:120;stroke-opacity:1;paint-order:normal" />
+      <g style="fill:#C4BDD9;fill-opacity:1">
+        <rect y="-12.83" x="7.85585e-016" height="5.6599998" width="13.981334" style="opacity:1;fill:#C4BDD9;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.40999997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:120;stroke-opacity:1;paint-order:normal" transform="rotate(90)" />
+        <path style="opacity:1;fill:#C4BDD9;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.83595276;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:120;stroke-opacity:1;paint-order:normal" d="m 8.9146463,5.6555872 3.4894577,6.0439178 -6.9789157,0 z" transform="matrix(-2.1493311,0,0,-1.3236446,29.160526,24.485987)" />
+      </g>
+    </g>
+  </g>
+</svg>

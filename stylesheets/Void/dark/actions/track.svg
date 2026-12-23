@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" version="1.1">
+  <g>
+    <g transform="matrix(0.84331109,-0.84331109,0.84331109,0.84331109,-5.2993351,11.566889)">
+      <path d="M 6.2883444,-4.9377601e-8 5.0306756,1.2532865 6.7966704,3.0192813 v 6.3453103 l -3.5758108,2.0639794 1.1481159,1.148116 h 5.6310255 5.631026 l 1.148114,-1.148116 -3.57581,-2.0639794 V 3.0192813 L 14.969327,1.2532865 13.711658,-4.9377601e-8 h -3.711657 z" style="opacity:1;vector-effect:none;fill:#C4BDD9;fill-opacity:1;stroke:none;stroke-width:67.30937958;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke markers fill" />
+      <path d="m 9.1933594,13.576172 v 5.02539 L 10,20 10.806641,18.601562 v -5.02539 z" style="fill:#C4BDD9;fill-opacity:1;stroke:none;stroke-width:2.24364591px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+    </g>
+  </g>
+</svg>

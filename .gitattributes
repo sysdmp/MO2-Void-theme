@@ -1,0 +1,5 @@
+/stylesheets/Void.qss -text
+/stylesheets/Void/**/*.svg -text
+/plugins/Void-theme.py text eol=lf
+"/stylesheets/Void Light.qss" -text
+/theme/icons/**/*.svg -text

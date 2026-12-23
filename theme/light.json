@@ -1,0 +1,19 @@
+{
+  "canvas": "EEEAE3",
+  "surface": "FAF8F3",
+  "ink": "2F323F",
+  "accent": "5A489E",
+  "disabled": "6B6F7B",
+  "menu-dim": "6B6F7B",
+  "contrast": "FFFFFF",
+  "selection": "286E76",
+  "hover": "D6D7EF",
+  "raised": "CECFE3",
+  "focus": "5E4F9C",
+  "run": "21555A",
+  "thumb": "6C707D",
+  "hover-ink": "2F323F",
+  "readout": "2F323F",
+  "outline": "777989",
+  "rail": "777989"
+}
