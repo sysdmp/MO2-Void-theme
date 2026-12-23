@@ -1073,3 +1073,10 @@ QProgressBar[downloadView=compact] {
 #downloadFilterEdit {
     margin-top: 6px;
 }
+
+/* ---- Root Builder / settings ---- */
+
+QWidget#debugLevelWidget {
+    min-height: 34px;
+    max-height: 34px;
+}

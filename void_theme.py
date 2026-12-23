@@ -13,7 +13,7 @@ PROPERTIES = set("""
     alternate-background-color background border border-bottom border-bottom-left-radius
     border-bottom-right-radius border-radius border-right border-top-left-radius
     border-top-right-radius color font-size gridline-color height image margin
-    margin-bottom margin-right margin-top min-height min-width padding padding-bottom
+    margin-bottom margin-right margin-top max-height min-height min-width padding padding-bottom
     padding-left padding-right qproperty-icon qproperty-iconSize selection-background-color
     selection-color show-decoration-selected subcontrol-origin subcontrol-position
     text-align top width
