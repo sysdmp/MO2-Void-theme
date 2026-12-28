@@ -31,6 +31,11 @@ The optional `Void-theme.py` helper adds
 - Options to hide Help and empty notifications on the toolbar
 - Windows light or dark mode at startup (off by default)
 
+Download the ZIP and matching `.zip.meta` from the
+[latest release](https://github.com/sysdmp/MO2-Void-theme/releases/latest).
+Keep the sidecar alongside the ZIP in MO2 downloads for source tracking.
+Extract the ZIP into the MO2 instance folder with MO2 closed.
+
 Copy both `.qss` files and the `Void` folder into MO2’s `stylesheets` folder.
 Select a style under **Settings → Theme**. Restart MO2 if toolbar icons
 keep the previous palette after switching.

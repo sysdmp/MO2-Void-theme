@@ -270,7 +270,6 @@ QTableView::indicator:indeterminate {
 
 QCheckBox::indicator:unchecked:enabled:hover,
 QGroupBox::indicator:unchecked:enabled:hover,
-QTreeView::indicator:unchecked:enabled:hover,
 QListView::indicator:unchecked:enabled:hover,
 QTableView::indicator:unchecked:enabled:hover {
     image: url("./Void/indicators/checkbox-unchecked-hover.svg");
@@ -278,7 +277,6 @@ QTableView::indicator:unchecked:enabled:hover {
 
 QCheckBox::indicator:checked:enabled:hover,
 QGroupBox::indicator:checked:enabled:hover,
-QTreeView::indicator:checked:enabled:hover,
 QListView::indicator:checked:enabled:hover,
 QTableView::indicator:checked:enabled:hover {
     image: url("./Void/indicators/checkbox-checked-hover.svg");
@@ -286,7 +284,6 @@ QTableView::indicator:checked:enabled:hover {
 
 QCheckBox::indicator:indeterminate:enabled:hover,
 QGroupBox::indicator:indeterminate:enabled:hover,
-QTreeView::indicator:indeterminate:enabled:hover,
 QListView::indicator:indeterminate:enabled:hover,
 QTableView::indicator:indeterminate:enabled:hover {
     image: url("./Void/indicators/checkbox-mixed-hover.svg");

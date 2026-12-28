@@ -1,0 +1,50 @@
+name: Void theme
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+      - run: uv run --python 3.12 python build_void.py
+      - run: uv run --python 3.12 --with PyQt6==6.7.1 --with PyQt6-Qt6==6.7.1 python .github/check_hover.py
+      - run: uv run --python 3.12 python .github/package.py dist
+      - uses: actions/upload-artifact@v4
+        if: github.ref_type == 'tag'
+        with:
+          name: release
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: release
+      - name: Publish theme and MO2 download metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip="MO2-Void-theme-${GITHUB_REF_NAME#v}.zip"
+          gh release create "$GITHUB_REF_NAME" "$zip" "$zip.meta" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
+            --title "Void Theme $GITHUB_REF_NAME"
