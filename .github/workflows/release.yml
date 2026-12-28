@@ -11,19 +11,47 @@ permissions:
 jobs:
   check:
     runs-on: windows-latest
+    outputs:
+      tag: ${{ steps.target.outputs.tag }}
     timeout-minutes: 10
     steps:
+      - name: Resolve release tag
+        id: target
+        shell: pwsh
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $tag = $env:GITHUB_REF_NAME
+          } elseif ($env:GITHUB_REF -eq 'refs/heads/main' -and $env:MESSAGE -cmatch '(?m)^Publish-Tag: (v[0-9]+\.[0-9]+\.[0-9]+)\s*$') {
+            # Recover a missed tag event without moving the existing tag.
+            $tag = $Matches[1]
+          } else {
+            return
+          }
+          if ($tag -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Invalid version tag' }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
       - uses: actions/checkout@v6
         with:
+          ref: ${{ steps.target.outputs.tag && format('refs/tags/{0}', steps.target.outputs.tag) || github.sha }}
           persist-credentials: false
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: false
       - run: uv run --python 3.12 python build_void.py
       - run: uv run --python 3.12 --with PyQt6==6.7.1 --with PyQt6-Qt6==6.7.1 python .github/check_hover.py
-      - run: uv run --python 3.12 python .github/package.py dist
+      - name: Build and verify archive
+        shell: pwsh
+        env:
+          TAG: ${{ steps.target.outputs.tag }}
+        run: |
+          if ($env:TAG) {
+            $env:GITHUB_REF_TYPE = 'tag'
+            $env:GITHUB_REF_NAME = $env:TAG
+          }
+          uv run --python 3.12 python .github/package.py dist
       - uses: actions/upload-artifact@v4
-        if: github.ref_type == 'tag'
+        if: steps.target.outputs.tag != ''
         with:
           name: release
           path: dist/*
@@ -31,7 +59,7 @@ jobs:
           retention-days: 1
 
   release:
-    if: github.ref_type == 'tag'
+    if: needs.check.outputs.tag != ''
     needs: check
     runs-on: ubuntu-latest
     permissions:
@@ -42,9 +70,10 @@ jobs:
           name: release
       - name: Publish theme and MO2 download metadata
         env:
+          TAG: ${{ needs.check.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          zip="MO2-Void-theme-${GITHUB_REF_NAME#v}.zip"
-          gh release create "$GITHUB_REF_NAME" "$zip" "$zip.meta" \
+          zip="MO2-Void-theme-${TAG#v}.zip"
+          gh release create "$TAG" "$zip" "$zip.meta" \
             --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
-            --title "Void Theme $GITHUB_REF_NAME"
+            --title "Void Theme $TAG"
